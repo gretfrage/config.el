@@ -1,5 +1,10 @@
 ;;; post-init.el --- Post Init -*- no-byte-compile: t; lexical-binding: t; -*-
 
+;; Personal files
+(add-to-list 'load-path (expand-file-name "lisp" minimal-emacs-user-directory))
+(require 'settings)
+(require 'languages)
+
 ;; Performance
 ;; native compilation
 (use-package compile-angel
