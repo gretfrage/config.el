@@ -7,3 +7,7 @@
 !.github/FUNDING.yml
 !.github/workflows/ci.yml
 !.LICENSE
+!pre-early-init.el
+!post-init.el
+!lisp/
+!lisp/*.el
