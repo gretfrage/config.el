@@ -5,5 +5,5 @@
 (setq inhibit-default-init t)
 
 ;;; Reducing clutter in ~/.emacs.d by redirecting files to ~/.cache/emacs
-(setq user-emacs-directory (expand-file-name "emacs/" (xdg-cache-home)))
+(setq user-emacs-directory (expand-file-name "~/.cache/emacs/"))
 (setq package-user-dir (expand-file-name "elpa" user-emacs-directory))
