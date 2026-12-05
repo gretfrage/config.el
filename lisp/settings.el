@@ -26,27 +26,24 @@
                     :height 130 :weight 'normal :family "SauceCodePro Nerd Font")
 
 ;; theme
-(use-package doom-themes
+(use-package ef-themes
   :ensure t
-  :custom
-  ;; Global settings (defaults)
-  (doom-themes-enable-bold nil)   ; if nil, bold is universally disabled
-  (doom-themes-enable-italic nil) ; if nil, italics is universally disabled
-  ;; for treemacs users
-  ;; (doom-themes-treemacs-theme "doom-colors") ; use "doom-colors" for less minimal icon theme
+  :init
+  (ef-themes-take-over-modus-themes-mode 1)
+  :bind
+  (("<f5>" . modus-themes-rotate)
+   ("C-<f5>" . modus-themes-select)
+   ("M-<f5>" . modus-themes-load-random))
   :config
+  (setq modus-themes-mixed-fonts nil)
+  (setq modus-themes-italic-constructs nil)
   (let ((inhibit-redisplay t))
     (mapc #'disable-theme custom-enabled-themes)
-    (load-theme 'doom-one t))
-  ;; Enable flashing mode-line on errors
-  ;; (doom-themes-visual-bell-config)
-  ;; Enable custom neotree theme (nerd-icons must be installed!)
-  ;; (doom-themes-neotree-config)
-  ;; or for treemacs users
-  ;; (doom-themes-treemacs-config)
-  ;; Corrects (and improves) org-mode's native fontification.
-  ;; (doom-themes-org-config))
-  )
+    (modus-themes-load-theme 'ef-dream)))
+
+(use-package doom-modeline
+  :ensure t
+  :init (doom-modeline-mode 1))
 
 ;; magit
 (use-package magit
