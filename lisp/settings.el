@@ -11,6 +11,14 @@
 (dolist (hook '(prog-mode-hook text-mode-hook conf-mode-hook))
   (add-hook hook #'display-line-numbers-mode))
 
+;; Set tabs to 4 spaces
+(setq indent-tabs-mode nil
+      tab-width 4)
+
+;; Enable trailing whitespace highlighting
+(setq whitespace-style '(face trailing tab-mark))
+(global-whitespace-mode 1)
+
 ;; completion
 (use-package icomplete
   :ensure nil

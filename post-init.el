@@ -125,7 +125,7 @@
 
   (setq easysession-save-mode-lighter-show-session-name t)
   ;; Optionally, the session name can be shown in the modeline info area:
-  ;; (setq easysession-mode-line-misc-info t)
+  (setq easysession-mode-line-misc-info t)
   ;; non-nil: Make `easysession-setup' load the session automatically.
   ;; (nil: session is not loaded automatically; the user can load it manually.)
   (setq easysession-setup-load-session nil)
