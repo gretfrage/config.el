@@ -11,15 +11,22 @@
 (dolist (hook '(prog-mode-hook text-mode-hook conf-mode-hook))
   (add-hook hook #'display-line-numbers-mode))
 
-;; ido
-(ido-mode)
-(ido-everywhere 1)
-;; (setq ido-enable-flex-matching t)
-;; (setq ido-use-virtual-buffers t)
-(use-package ido-completing-read+
-  :ensure t
+;; completion
+(use-package icomplete
+  :ensure nil
+  :init
+  (icomplete-mode)
+  (fido-mode)
   :config
-  (ido-ubiquitous-mode 1))
+  (setq icomplete-prospects-height 1))
+
+(use-package orderless
+  :ensure t
+  :custom
+  (completion-styles '(orderless basic))
+  (orderless-matching-styles '(orderless-prefixes))
+  (completion-category-overrides '((file (styles partial-completion))))
+  (completion-pcm-leading-wildcard t)) ;; Emacs 31: partial-completion behaves like substring
 
 ;; font
 (set-face-attribute 'default nil
