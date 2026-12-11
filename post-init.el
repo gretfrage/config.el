@@ -98,13 +98,6 @@
   (corfu-popupinfo-mode 1)
   (global-corfu-mode 1))
 
-;; Enable nerd icons in corfu completion buffers
-(use-package nerd-icons-corfu
-  :ensure t
-  :after corfu
-  :config
-  (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
-
 ;; easysession
 (use-package easysession
   ;; ':demand t' ensures the package is loaded immediately upon startup
