@@ -115,4 +115,11 @@
   :init
   (setq rust-ts-indent-offset 2))
 
+;; Terraform
+(use-package hcl-mode
+  :ensure t
+  :commands hcl-mode
+  :mode (("\\.tf\\'" . hcl-mode)
+         ("\\.hcl\\'" . hcl-mode)))
+
 (provide 'languages)
