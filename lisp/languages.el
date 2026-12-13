@@ -35,11 +35,59 @@
         ("C-c C-e" . markdown-do)))
 
 ;; Python
+(defun activate-local-venv ()
+  "Activate a python virtualenv located in the current or parent directories.
+
+The virtualenv directory must be called '.venv' and reside within 5 parents from the current directory.
+Activation is buffer local."
+  (let ((dir (file-name-as-directory
+              (expand-file-name
+               (or (and buffer-file-name
+                        (file-name-directory buffer-file-name))
+                   default-directory))))
+        (parents-checked 0)
+        venv)
+    ;; Check the current directory, then at most 5 parent directories.
+    (while (and (not venv) dir)
+      (let ((candidate (expand-file-name ".venv" dir)))
+        (when (file-directory-p candidate)
+          (setq venv candidate)))
+      (unless venv
+        (if (>= parents-checked 5)
+            (setq dir nil)
+          (let ((parent (file-name-directory
+                         (directory-file-name dir))))
+            (if (or (null parent) (equal parent dir))
+                (setq dir nil)
+              (setq dir parent
+                    parents-checked (1+ parents-checked))))))
+      (when venv
+        (make-local-variable 'process-environment)
+        (let* ((venv (directory-file-name venv))
+               (bin (expand-file-name
+                     (if (eq system-type 'windows-nt) "Scripts" "bin")
+                     venv))
+               (path (getenv "PATH")))
+          (dolist (entry
+                   (list (concat "VIRTUAL_ENV=" venv)
+                         (concat "PATH="
+                                 (if path
+                                     (concat bin path-separator path)
+                                   bin))))
+            (let ((name (car (split-string entry "="))))
+              (setq process-environment
+                    (cons entry
+                          (cl-remove-if
+                           (lambda (old)
+                             (string-prefix-p (concat name "=") old))
+                           process-environment))))))))))
+
 (use-package python-ts-mode
   :ensure nil
   :commands python-ts-mode
   :init (add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode))
-  :hook (python-ts-mode . eglot-ensure))
+  :hook ((python-ts-mode . activate-local-venv)
+         (python-ts-mode . eglot-ensure)))
 
 ;; git
 (use-package git-modes
