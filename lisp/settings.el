@@ -19,6 +19,12 @@
 (setq whitespace-style '(face trailing tab-mark))
 (global-whitespace-mode 1)
 
+;; dired
+(use-package dired
+  :ensure nil
+  :config (whitespace-mode 0)
+  :hook (dired-mode . (lambda () (whitespace-mode 0))))
+
 ;; completion
 (use-package icomplete
   :ensure nil
