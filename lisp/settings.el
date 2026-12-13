@@ -58,7 +58,10 @@
 
 (use-package doom-modeline
   :ensure t
-  :init (doom-modeline-mode 1))
+  :init (doom-modeline-mode 1)
+  :config
+  (setq doom-modeline-vcs-max-length 128)
+  (setq doom-modeline-env-version nil))
 
 ;; magit
 (use-package magit
